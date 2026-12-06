@@ -2,8 +2,8 @@
 # Headless RPFM backend. The existing root Dockerfile remains the legacy CLI.
 ARG RUST_IMAGE=rust:bookworm
 FROM ${RUST_IMAGE} AS builder
-ARG RPFM_COMMIT=c74eac65275f3f92fe0a74c2e6b4bc68f2387aaa
-ARG SCHEMA_COMMIT=42290ba010661ce3ac426a307fd8d6b3ea0f2c5b
+ARG RPFM_COMMIT=dd9232e06f9e3ffdc793936c7b5ccd7f2a144ad7
+ARG SCHEMA_COMMIT=ddf1dfa043be55aaafecfe7425bf9d0952c531a6
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates git pkg-config cmake clang libclang-dev \
     libssl-dev libdbus-1-dev libsecret-1-dev \
@@ -30,9 +30,9 @@ RUN git init /out/schemas \
     && test "$(git -C /out/schemas rev-parse HEAD)" = "${SCHEMA_COMMIT}"
 
 FROM debian:bookworm-slim AS runtime
-ARG RPFM_COMMIT=c74eac65275f3f92fe0a74c2e6b4bc68f2387aaa
+ARG RPFM_COMMIT=dd9232e06f9e3ffdc793936c7b5ccd7f2a144ad7
 LABEL org.opencontainers.image.title="RPFM Server" \
-    org.opencontainers.image.version="5.3.3" \
+    org.opencontainers.image.version="5.3.4" \
     org.opencontainers.image.source="https://github.com/Warhammer-Mods/rpfm-server-docker" \
     org.opencontainers.image.revision="${RPFM_COMMIT}" \
     org.opencontainers.image.licenses="MIT"

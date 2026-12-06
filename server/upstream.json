@@ -1,6 +1,6 @@
 {
-  "version": "5.3.3",
-  "tag": "v5.3.3",
-  "rpfm_commit": "c74eac65275f3f92fe0a74c2e6b4bc68f2387aaa",
-  "schema_commit": "42290ba010661ce3ac426a307fd8d6b3ea0f2c5b"
+  "version": "5.3.4",
+  "tag": "v5.3.4",
+  "rpfm_commit": "dd9232e06f9e3ffdc793936c7b5ccd7f2a144ad7",
+  "schema_commit": "ddf1dfa043be55aaafecfe7425bf9d0952c531a6"
 }
